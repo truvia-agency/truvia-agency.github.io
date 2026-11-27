@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Truvia · Reklamdan müştəriyə qədər AI ilə işləyən sistem</title>
+<meta name="description" content="Truvia: reklam, sosial media, AI chatbot, biznes avtomatlaşdırma və veb-sayt. Ayrı xidmətlər yox, AI ilə işləyən bir sistem. Bakı və Gəncə.">
+<meta property="og:title" content="Truvia · AI ilə işləyən bir sistem">
+<meta property="og:description" content="Reklam, sosial media, chatbot, avtomatlaşdırma və sayt bir sistem kimi.">
+<meta name="theme-color" content="#070B24">
+<link rel="icon" href="mark.png">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<style>
+  @font-face { font-family: Montserrat; src: url(fonts/Montserrat.ttf); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: Inter; src: url(fonts/Inter.ttf); font-weight: 100 900; font-display: swap; }
+  :root { --bg: #070B24; --fg: #FFFFFF; --muted: #A7B0D3; --v: #8B3FFB; --b: #3D6BFF; --c: #55C8FD; --grad: linear-gradient(90deg, #8B3FFB, #3D6BFF 55%, #55C8FD); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: auto; background: var(--bg); }
+  html:not(.video) { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  #bg { position: fixed; inset: 0; z-index: 0; background: radial-gradient(70% 45% at 20% 10%, rgba(139,63,251,.28), transparent 70%), radial-gradient(60% 40% at 90% 70%, rgba(61,107,255,.22), transparent 70%), radial-gradient(50% 35% at 30% 95%, rgba(85,200,253,.14), transparent 70%), var(--bg); }
+  #gl { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none; }
+  header { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 16px 22px; background: linear-gradient(180deg, rgba(7,11,36,.85), rgba(7,11,36,0)); }
+  header .brand { display: flex; align-items: center; gap: 10px; font-family: Montserrat; font-weight: 800; font-size: 20px; letter-spacing: .3px; }
+  header .brand img { height: 26px; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 999px; font-weight: 700; font-size: 14px; border: 1.5px solid rgba(255,255,255,.22); background: rgba(255,255,255,.06); backdrop-filter: blur(10px); }
+  main { position: relative; z-index: 2; }
+  section { min-height: 100vh; min-height: 100svh; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 24px 9vh; max-width: 1180px; margin: 0 auto; }
+  .fx { will-change: opacity, transform; }
+  .kick { font-size: 12px; letter-spacing: 3.5px; text-transform: uppercase; color: var(--c); font-weight: 700; margin-bottom: 14px; }
+  h1 { font-family: Montserrat; font-weight: 800; font-size: clamp(30px, min(9.6vw, 5.8vh), 72px); line-height: 1.04; letter-spacing: -.5px; }
+  h2 { font-family: Montserrat; font-weight: 800; font-size: clamp(30px, 8vw, 56px); line-height: 1.06; letter-spacing: -.3px; }
+  .g { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { margin-top: 14px; font-size: clamp(15px, 4vw, 19px); line-height: 1.5; color: var(--muted); max-width: 560px; }
+  .row { display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 54px; padding: 0 24px; border-radius: 16px; font-weight: 700; font-size: 15px; }
+  @media (max-width: 480px) { .row { flex-wrap: nowrap; gap: 8px; } .btn { height: 50px; padding: 0 16px; font-size: 14px; white-space: nowrap; } .btn.p { flex: 1; } }
+  @media (max-width: 380px) { section { padding-left: 18px; padding-right: 18px; } .btn { padding: 0 12px; font-size: 13px; gap: 6px; } }
+  .btn.p { background: var(--grad); color: #fff; box-shadow: 0 14px 40px rgba(61,107,255,.35); }
+  .btn.s { border: 1.5px solid rgba(255,255,255,.22); background: rgba(255,255,255,.05); backdrop-filter: blur(10px); }
+  .num { font-family: Montserrat; font-weight: 800; font-size: 15px; letter-spacing: 3px; color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; gap: 12px; }
+  .num::after { content: ""; width: 48px; height: 2px; background: var(--grad); }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+  .chip { font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); }
+  .cards { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 22px; }
+  .card { padding: 20px; border-radius: 22px; background: linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.03)); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(14px); }
+  .card b { display: block; font-size: 17px; margin-bottom: 6px; }
+  .card span { color: var(--muted); font-size: 14px; line-height: 1.45; }
+  .dots { position: fixed; right: 12px; top: 50%; transform: translateY(-50%); z-index: 10; display: flex; flex-direction: column; gap: 9px; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.25); transition: all .3s; }
+  .dots i.on { background: var(--c); height: 18px; border-radius: 3px; }
+  footer { position: relative; z-index: 2; padding: 30px 24px 40px; color: #6E78A8; font-size: 13px; max-width: 1180px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,.08); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  @media (min-width: 900px) {
+    section { justify-content: center; padding: 0 48px; }
+    section > .wrap { max-width: 520px; }
+    .cards { grid-template-columns: repeat(3, 1fr); }
+    section.wide > .wrap { max-width: 100%; }
+  }
+
+  .nav { display: flex; gap: 8px; }
+  .pill.ghost { background: transparent; }
+  .sheet { position: fixed; inset: 0; z-index: 50; background: rgba(7,11,36,.86); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); opacity: 0; pointer-events: none; transition: opacity .35s ease; overflow-y: auto; }
+  .sheet.open { opacity: 1; pointer-events: auto; }
+  .sheet-in { max-width: 1100px; margin: 0 auto; padding: 26px 22px 40px; transform: translateY(18px); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+  .sheet.open .sheet-in { transform: none; }
+  .sheet-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin: 10px 0 24px; }
+  .x { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.22); background: rgba(255,255,255,.06); color: #fff; font-size: 18px; cursor: pointer; flex-shrink: 0; }
+  .svc-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .svc { position: relative; display: block; padding: 20px 56px 20px 20px; border-radius: 22px; background: linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.03)); border: 1px solid rgba(255,255,255,.14); transition: transform .2s, border-color .2s, background .2s; }
+  .svc:hover { transform: translateY(-2px); border-color: rgba(85,200,253,.6); background: linear-gradient(160deg, rgba(139,63,251,.22), rgba(61,107,255,.08)); }
+  .svc .n { font-style: normal; font-family: Montserrat; font-weight: 800; font-size: 13px; letter-spacing: 2px; color: var(--c); }
+  .svc b { display: block; font-family: Montserrat; font-size: 21px; margin: 6px 0 6px; }
+  .svc span { color: var(--muted); font-size: 14px; line-height: 1.45; }
+  .contact-line { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; color: var(--muted); font-size: 15px; }
+  .contact-line a { color: #fff; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,.25); }
+  .contact-line { flex-direction: column; align-items: flex-start; gap: 8px; } .contact-line span { display: none; }
+  @media (min-width: 900px) { .contact-line { flex-direction: row; gap: 10px; } .contact-line span { display: inline; } }
+  .svc.all { border: 1.5px solid transparent; background: linear-gradient(#0d1235, #0d1235) padding-box, var(--grad) border-box; }
+  .svc em { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 22px; color: var(--c); }
+  body.lock { overflow: hidden; }
+  @media (min-width: 900px) { .svc-grid { grid-template-columns: repeat(3, 1fr); } .svc { min-height: 170px; } .sheet-in { padding-top: 90px; } }
+  html.video, html.video body { overflow: hidden; }
+  html.video .dots { display: none; }
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="gl"></canvas>
+<header>
+  <a class="brand" href="#top"><img src="mark.png" alt="">Truvia</a>
+  <nav class="nav"><a class="pill ghost" href="#xidmetler" data-open-svc>Xidmətlər</a><a class="pill" href="#elaqe">Əlaqə</a></nav>
+</header>
+<div class="dots" id="dots"></div>
+<div class="sheet" id="svc" role="dialog" aria-modal="true" aria-label="Xidmətlərimiz">
+  <div class="sheet-in">
+    <div class="sheet-top"><div><div class="kick">Xidmətlərimiz</div><h2>Hansı hissədən <span class="g">başlayaq?</span></h2></div><button class="x" data-close-svc aria-label="Bağla">✕</button></div>
+    <div class="svc-grid">
+      <a class="svc" href="#reklam"><i class="n">01</i><b>Reklam</b><span>Instagram, Facebook, TikTok və Google reklamları, nəticə ölçülür.</span><em>→</em></a>
+      <a class="svc" href="#sosial-media"><i class="n">02</i><b>Sosial media</b><span>Strategiya, kontent planı, mətn və video.</span><em>→</em></a>
+      <a class="svc" href="#chatbot"><i class="n">03</i><b>AI chatbot</b><span>Instagram, WhatsApp və sayt üçün, sadə suala dərhal cavab.</span><em>→</em></a>
+      <a class="svc" href="#avtomatlasdirma"><i class="n">04</i><b>Biznes avtomatlaşdırma</b><span>Müraciətlər, xatırlatmalar, CRM: təkrarlanan işi sistem görür.</span><em>→</em></a>
+      <a class="svc" href="#veb-sayt"><i class="n">05</i><b>Veb-sayt</b><span>Telefon üçün, Google-da tapılan, istəsəniz 3D sayt.</span><em>→</em></a>
+      <a class="svc all" href="#nece-isleyirik"><i class="n">01–05</i><b>Hamısı birlikdə</b><span>Ayrı xidmətlər yox, AI ilə işləyən bir sistem. Necə işləyirik?</span><em>→</em></a>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+  <section data-shape="sphere">
+    <div class="wrap">
+      <div class="kick fx">Marketinq · AI avtomatlaşdırma</div>
+      <h1 class="fx">Reklamdan müştəriyə qədər: <span class="g">AI ilə işləyən bir sistem</span></h1>
+      <p class="lead fx">Reklam, sosial media, chatbot, avtomatlaşdırma və sayt ayrı-ayrı yox, bir sistem kimi işləyir.</p>
+      <div class="row fx"><a class="btn p" href="#elaqe" data-c="wa" target="_blank" rel="noopener">Layihənizi müzakirə edək <span aria-hidden="true">→</span></a><a class="btn s" href="#xidmetler" data-open-svc>Xidmətlər</a></div>
+    </div>
+  </section>
+  <section data-shape="rings" id="reklam">
+    <div class="wrap">
+      <div class="num fx">01</div>
+      <h2 class="fx">Reklam</h2>
+      <p class="lead fx">Instagram, Facebook, TikTok və Google reklamları. Büdcəni məqsədə yönəldirik, nəticəni ölçürük.</p>
+      <div class="chips fx"><span class="chip">Meta</span><span class="chip">TikTok</span><span class="chip">Google</span></div>
+    </div>
+  </section>
+  <section data-shape="grid" id="sosial-media">
+    <div class="wrap">
+      <div class="num fx">02</div>
+      <h2 class="fx">Sosial media</h2>
+      <p class="lead fx">Strategiya, kontent planı, mətn və video. Hər post bir məqsədə xidmət edir.</p>
+      <div class="chips fx"><span class="chip">Strategiya</span><span class="chip">Kontent</span><span class="chip">Video</span></div>
+    </div>
+  </section>
+  <section data-shape="bubble" id="chatbot">
+    <div class="wrap">
+      <div class="num fx">03</div>
+      <h2 class="fx">AI chatbot</h2>
+      <p class="lead fx">Instagram, WhatsApp və sayt üçün. Sadə suala dərhal cavab verir, mürəkkəb sualı işçinizə ötürür.</p>
+      <div class="chips fx"><span class="chip">Instagram</span><span class="chip">WhatsApp</span><span class="chip">Sayt</span></div>
+    </div>
+  </section>
+  <section data-shape="knot" id="avtomatlasdirma">
+    <div class="wrap">
+      <div class="num fx">04</div>
+      <h2 class="fx">Biznes avtomatlaşdırma</h2>
+      <p class="lead fx">Təkrarlanan işi sistem görür: müraciətlər, xatırlatmalar, CRM. Siz qərarla məşğul olursunuz.</p>
+      <div class="chips fx"><span class="chip">Müraciət</span><span class="chip">Xatırlatma</span><span class="chip">CRM</span></div>
+    </div>
+  </section>
+  <section data-shape="phone" id="veb-sayt">
+    <div class="wrap">
+      <div class="num fx">05</div>
+      <h2 class="fx">Veb-sayt</h2>
+      <p class="lead fx">Telefon üçün qurulan, Google-da tapılan, istəsəniz 3D dizaynlı sayt. Bu sayt kimi.</p>
+      <div class="chips fx"><span class="chip">Mobil</span><span class="chip">Google</span><span class="chip">3D</span></div>
+    </div>
+  </section>
+  <section data-shape="helix" class="wide" id="nece-isleyirik">
+    <div class="wrap">
+      <div class="kick fx">Necə işləyirik</div>
+      <h2 class="fx">Sistem işləyir, <span class="g">qərar sizdədir</span></h2>
+      <div class="cards">
+        <div class="card fx"><b>Son söz sizindir</b><span>AI hazırlayır, siz təsdiqləyirsiniz. Heç nə sizin xəbəriniz olmadan getmir.</span></div>
+        <div class="card fx"><b>Hər addım ölçülür</b><span>Reklamdan mesaja, mesajdan müştəriyə qədər nəticəni rəqəmlə görürsünüz.</span></div>
+        <div class="card fx"><b>Hər şey sizin adınıza</b><span>Domen, hosting və hesablar sizin adınıza qeydiyyatdan keçir.</span></div>
+      </div>
+    </div>
+  </section>
+  <section data-shape="sphere2" id="elaqe">
+    <div class="wrap">
+      <div class="kick fx">Bakı · Gəncə</div>
+      <h2 class="fx">Biznesiniz üçün sistemi <span class="g">birlikdə quraq</span></h2>
+      <p class="lead fx">Biznesinizə hansı hissədən başlamağın doğru olduğunu birlikdə müəyyən edək: reklam, chatbot, avtomatlaşdırma və ya sayt.</p>
+      <div class="row fx"><a class="btn p" href="#elaqe" data-c="wa" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.8-2.7-1.1-4.4-3.9-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.6-.2 1.2z"/></svg>WhatsApp-a yazın</a><a class="btn s" href="#elaqe" data-c="tel"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Zəng edin</a></div>
+      <div class="contact-line fx"><a href="https://instagram.com/truvia.agency" target="_blank" rel="noopener">Instagram: @truvia.agency</a></div>
+    </div>
+  </section>
+</main>
+<footer><span>© 2026 Truvia</span><span>Reklam · Sosial media · AI chatbot · Avtomatlaşdırma · Veb-sayt</span></footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>
